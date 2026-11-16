@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { SOURCES, GLOBAL_DISCLAIMER } from "../lib/sources";
 import { ACCENTS, loadPrefs, savePrefs, Prefs } from "../lib/prefs";
 import { listProperties, listFor, deleteRow, PropertyRow } from "../lib/data";
+import { CONTACT_EMAIL } from "./Legal";
 
 const SECTIONS = ["Account", "Subscription & billing", "Portfolio preferences", "Notifications", "Appearance", "Privacy & security", "Legal & support", "Danger zone"];
 const VERSION = "0.2.0";
@@ -87,7 +88,7 @@ export default function Settings() {
       <Row title="Download account data" desc="Your profile, properties, loans, costs and units as JSON"><button className="ghost sm" onClick={downloadData}>Download</button></Row>
       <Row title="Delete account" desc="See Danger zone"><button className="ghost sm" onClick={() => setI(7)}>Go to Danger zone</button></Row></>,
     <>{Object.keys(LEGAL).map(k => <Row key={k} title={k}><Link to={`/legal/${LEGAL[k]}`}><button className="ghost sm">Read</button></Link></Row>)}
-      <Row title="Contact support" desc="Placeholder"><button className="ghost sm" disabled>Contact</button></Row>
+      <Row title="Contact support" desc={CONTACT_EMAIL}><a className="ghost sm" href={`mailto:${CONTACT_EMAIL}`}>Email us</a></Row>
       <Row title="Report a problem" desc="Placeholder"><button className="ghost sm" disabled>Report</button></Row>
       <Row title="App version">Rambl {VERSION}</Row>
       <div className="card"><h2>Data sources</h2><table><thead><tr><th>Source</th><th>Updates</th><th>Caveat</th></tr></thead><tbody>{Object.values(SOURCES).filter(s => s.url).map(s => <tr key={s.id}><td><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></td><td>{s.cadence}</td><td>{s.caveat}</td></tr>)}</tbody></table></div></>,

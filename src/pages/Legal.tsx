@@ -1,8 +1,8 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { GLOBAL_DISCLAIMER, SOURCES } from "../lib/sources";
 
-// Set to your real support address before launch. Shown in the Terms and Privacy Policy.
-export const CONTACT_EMAIL = "[add support email]";
+// Support address shown in the Terms and Privacy Policy and Settings.
+export const CONTACT_EMAIL = "support@ramblnyc.com";
 const UPDATED = "November 4, 2026";
 
 type Doc = { title: string; body: JSX.Element };
