@@ -36,7 +36,7 @@ export default function App() {
     <div className="app">
       <aside>
         <div className="logo"><i>R</i>Rambl</div><div className="logo-sub">NYC rental portfolio</div>
-        {link("/", 1, "Portfolio", true)}{link("/reports", 2, "Reports")}{link("/map", 3, "Map")}{link("/news", 4, "News")}{link("/calculators", 5, "Calculators")}{link("/settings", 6, "Settings")}
+        <nav className="mnav">{link("/", 1, "Portfolio", true)}{link("/reports", 2, "Reports")}{link("/map", 3, "Map")}{link("/news", 4, "News")}{link("/calculators", 5, "Calculators")}{link("/settings", 6, "Settings")}</nav>
         <SideStats />
         <div className="spacer" />
         <SideAccount />

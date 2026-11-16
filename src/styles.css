@@ -167,3 +167,28 @@ aside>*{flex-shrink:0}aside .spacer{flex:1 0 12px}
   .rep-page{break-after:page;break-inside:avoid;border:none!important;box-shadow:none!important;padding:0!important;margin:0 0 16px!important}.rep-page:last-child{break-after:auto}
   .card{box-shadow:none!important}
 }
+
+/* Mobile: full-bleed bands (box-shadow / :after at ±100vmax) must not widen the page */
+html,body{overflow-x:clip;max-width:100%}
+.app,main.wrap{overflow-x:clip}
+
+/* ---- Mobile polish (phones) ---- */
+.mnav{display:contents}
+@media(max-width:860px){
+  aside{padding:10px 12px 8px;gap:6px 4px}
+  .mnav{display:flex;flex:1 0 100%;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:none;white-space:nowrap;padding:8px 11px;font-size:14px}
+  aside .logo{font-size:24px}aside .logo i{width:26px;height:26px;font-size:15px}
+  aside>.note{flex:1 0 100%;padding:0 4px!important;font-size:11px}
+  footer.disc{position:static;padding:14px 16px;font-size:11.5px}
+  main.wrap{padding:24px 16px 32px}
+  input,select,textarea{font-size:16px}
+  button,.ghost,a.ghost{min-height:40px}
+  .row>div{flex:1 1 100%}
+  .srow{flex-direction:column;align-items:stretch;gap:10px}
+  .srow input,.srow select{min-width:0;width:100%}
+  .srow .d{max-width:none}
+  main.wrap table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .band .hero{font-size:38px}
+}
