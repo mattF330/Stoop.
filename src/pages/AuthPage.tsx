@@ -16,7 +16,8 @@ export default function AuthPage({ initial = "in" }: { initial?: "in" | "up" }) 
   if (sent) return (<div className="authwrap"><div className="authbox"><div className="authlogo"><i>R</i>Rambl</div><p className="authsub">NYC rental portfolio</p>
     <div className="card"><h2 style={{ marginTop: 0 }}>Check your email</h2>
       <p>We sent a confirmation link to <b>{email}</b>. Open it to activate your account, then come back here and sign in.</p>
-      <ul className="note" style={{ paddingLeft: 18 }}><li>It can take a minute or two to arrive.</li><li>Check your spam or junk folder if you don’t see it.</li><li>Make sure the address above is spelled correctly.</li></ul>
+      <p style={{ background: "#fff6dd", border: "1px solid #f0d78a", borderRadius: 8, padding: "10px 12px", color: "#5c4400" }}><b>Don’t see it? Check your spam or junk folder.</b> The email comes from <b>Rambl &lt;support@ramblnyc.com&gt;</b>. If it’s in spam, mark it “Not spam” so the link works and future emails land in your inbox.</p>
+      <ul className="note" style={{ paddingLeft: 18 }}><li>It can take a minute or two to arrive.</li><li>Make sure the address above is spelled correctly.</li></ul>
       {note && <p className="note">{note}</p>}
       <p><button type="button" onClick={() => { setSent(false); setMode("in"); setPassword(""); setMsg(""); }}>Back to sign in</button>{" "}<button type="button" className="ghost" disabled={busy} onClick={resend}>Resend email</button></p></div></div></div>);
   return (<div className="authwrap"><div className="authbox"><Link to="/" className="authback">← Back to home</Link><div className="authlogo"><i>R</i>Rambl</div><p className="authsub">NYC rental portfolio</p>
