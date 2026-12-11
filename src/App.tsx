@@ -16,16 +16,18 @@ import Settings from "./pages/Settings";
 import MapPage from "./map/MapPage";
 import Reports from "./pages/Reports";
 import Legal from "./pages/Legal";
+import ResetPassword from "./pages/ResetPassword";
 
 const BULLET = ["#B933AD", "#00A1DE", "#00933C", "#EE352E", "#0039A6", "#FCCC0A"];
 const LETTER = ["P", "R", "M", "N", "C", "S"];
 
 export default function App() {
-  const { session, loading } = useAuth();
+  const { session, loading, recovery } = useAuth();
   const loc = useLocation();
   // Legal pages are readable by anyone, including before signing in or accepting the terms.
   if (loc.pathname.startsWith("/legal/")) return <><Routes><Route path="/legal/:doc" element={<Legal />} /></Routes><Footer /></>;
   if (loading) return <div className="wrap">Loading…</div>;
+  if (recovery) return <><ResetPassword /><Footer /></>;
   if (!session) return (<Routes>
     <Route path="/signin" element={<><AuthPage initial="in" /><Footer /></>} />
     <Route path="/signup" element={<><AuthPage initial="up" /><Footer /></>} />
