@@ -1,0 +1,24 @@
+# Rambl
+
+> Rambl is a free, NYC-only portfolio tracker for small landlords. It keeps properties, mortgage and debt, operating costs, leases and tenants in one place, with a map of the portfolio and filtered New York City real-estate news. It is free during early access; paid plans may come later and nothing about pricing is final.
+
+Rambl is built by a young independent founder. It is not a brokerage, lender, law firm or financial advisor, and it does not give legal, tax or investment advice. Outside data shown in the app comes from free public sources and may be incomplete or out of date.
+
+## What it does
+- Portfolio view: all properties, debt, costs and rent roll on one dashboard
+- Leases and tenants: track lease dates and renewals
+- Map: see the portfolio across the five boroughs, using the city's free GeoSearch address lookup
+- NYC real-estate news, filtered from public news feeds
+- Calculators and reports for common landlord numbers
+- CSV export and full account-data download, so your data stays yours
+
+## Who it is for
+Owners of small NYC rental buildings (for example walk-ups, brownstones and mixed-use buildings) who want a simple, fast alternative to spreadsheets. It only covers New York City.
+
+## Links
+- [App and landing page](https://ramblnyc.com/): sign up for a free account
+- [Terms of Service](https://ramblnyc.com/#/legal/terms)
+- [Privacy Policy](https://ramblnyc.com/#/legal/privacy)
+
+## Contact
+support@ramblnyc.com
