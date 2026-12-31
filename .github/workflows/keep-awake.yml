@@ -1,0 +1,21 @@
+name: Keep Supabase awake
+# The free plan pauses a project after about a week of low activity. This makes a few tiny read requests each day.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Publishable key: public by design (same one the site ships).
+      URL: https://bbgrgoagwcfqxhzwidlm.supabase.co
+      KEY: sb_publishable_Tek6WdcUrNUoSScp7qe0_w_s0Fde3Pm
+    steps:
+      - run: |
+          for i in 1 2 3; do
+            curl -sS --fail --max-time 30 -o /dev/null -w '%{http_code}\n' "$URL/rest/v1/news_items?select=id&limit=1" -H "apikey: $KEY"
+            sleep 5
+          done
