@@ -192,3 +192,8 @@ html,body{overflow-x:clip;max-width:100%}
   main.wrap table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .band .hero{font-size:38px}
 }
+/* Sample-data bar */
+.trybar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#FCCC0A;color:#111;padding:10px 16px;font-size:14px;line-height:1.35}
+.trybar span{flex:1 1 240px}
+.trybar button{background:#111;color:#fff;border:2px solid #111;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:38px}
+.trybar button.tb-x{background:transparent;color:#111}

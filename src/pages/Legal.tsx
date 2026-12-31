@@ -3,7 +3,7 @@ import { GLOBAL_DISCLAIMER, SOURCES } from "../lib/sources";
 
 // Support address shown in the Terms and Privacy Policy and Settings.
 export const CONTACT_EMAIL = "support@ramblnyc.com";
-const UPDATED = "November 4, 2026";
+const UPDATED = "December 30, 2026";
 
 type Doc = { title: string; body: JSX.Element };
 
@@ -48,6 +48,7 @@ const Privacy = (<>
     <li><strong>What you enter:</strong> properties, addresses, loans, expenses, rent roll entries, notes and preferences, and map pin locations you place.</li>
     <li><strong>Agreements:</strong> a record that you accepted our Terms and which version.</li>
     <li><strong>Technical data:</strong> basic logs kept by our hosting and database providers (such as IP address and request times) for security and reliability.</li>
+    <li><strong>Visit totals:</strong> how many times pages like the home page and sign-up are opened each day, and the type of site visitors came from (for example Instagram). These are totals only. We do not store who visited, and we do not use tracking cookies.</li>
   </ul>
   <h3>What we do not do</h3>
   <p>We do not sell your personal information, and we do not use your property data for advertising. Rambl does not currently use your data to train AI models.</p>
@@ -58,7 +59,7 @@ const Privacy = (<>
   <h3>Who handles it</h3>
   <p>We use service providers to operate Rambl: a database and authentication provider (Supabase), web hosting (GitHub Pages), a map-tile provider (OpenFreeMap, which receives the map area your browser requests), and NYC’s public GeoSearch and Open Data services (which receive the addresses or tax-lot numbers you search for). They process data only as needed to provide their services. We may also disclose information if required by law.</p>
   <h3>Your browser</h3>
-  <p>Rambl stores display preferences and some cached map positions in your browser’s local storage. You can clear this in your browser settings.</p>
+  <p>Rambl stores display preferences and some cached map positions in your browser’s local storage, and short-lived notes for the current tab (such as whether you are viewing sample data). You can clear this in your browser settings.</p>
   <h3>Security</h3>
   <p>Each user’s data is protected by access rules so that accounts can only read their own records. No system is perfectly secure, and we cannot guarantee absolute security.</p>
   <h3>Retention and deletion</h3>

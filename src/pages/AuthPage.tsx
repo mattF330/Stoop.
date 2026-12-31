@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { count } from "../lib/count";
 export default function AuthPage({ initial = "in" }: { initial?: "in" | "up" }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [mode, setMode] = useState<"in" | "up" | "forgot">(initial);
   const [sent, setSent] = useState(false); const [resetSent, setResetSent] = useState(false); const [note, setNote] = useState(""); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
+  useEffect(() => { if (mode === "up") count("signup_page"); }, [mode]);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMsg("");
     if (mode === "forgot") {
@@ -13,7 +15,7 @@ export default function AuthPage({ initial = "in" }: { initial?: "in" | "up" }) 
     }
     const r = mode === "in" ? await supabase.auth.signInWithPassword({ email, password }) : await supabase.auth.signUp({ email, password });
     setBusy(false);
-    if (r.error) setMsg(r.error.message); else if (mode === "up" && !r.data.session) setSent(true);
+    if (r.error) setMsg(r.error.message); else if (mode === "up") { count("signup_sent"); if (!r.data.session) setSent(true); }
   };
   const resend = async () => { setBusy(true); setNote("");
     try { const r = await (supabase.auth as any).resend({ type: "signup", email }); setNote(r?.error ? r.error.message : "Sent again. It can take a minute to arrive."); } catch { setNote("Couldn't resend right now. Try again in a minute."); }

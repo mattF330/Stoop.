@@ -92,3 +92,4 @@
 @media(prefers-reduced-motion:reduce){.lp *{animation:none!important;transition:none!important}}
 .lp .lp-eyebrow{margin-bottom:14px}.lp .lp-sub{margin-top:24px}.lp .lp-lead{margin-top:16px}.lp .lp-boros{margin-top:22px}.lp .lp-warn{margin-top:28px}.lp .lp-small{margin-bottom:10px}.lp .lp-final p{margin-bottom:28px}.lp .lp-plan p{margin:0}
 @media(max-width:1000px){.lp-herogrid{padding-top:36px}}
+.lp-ghost.lp-inv{color:#fff;border-color:#fff}.lp-ghost.lp-inv:hover{background:#fff;color:var(--ink)}

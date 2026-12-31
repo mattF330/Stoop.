@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { GLOBAL_DISCLAIMER, SOURCES, SourceId, TERMS_VERSION, sourceTag } from "../lib/sources";
-import { supabase } from "../lib/supabase";
+import { supabase, trying } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 
 export function SourceTag({ id, asOf }: { id: SourceId; asOf?: string | null }) { return <span className="tag" title={SOURCES[id].caveat}>{sourceTag(id, asOf)}</span>; }
@@ -17,6 +17,7 @@ export function DisclaimerGate({ children }: { children: React.ReactNode }) {
     supabase.from("terms_acceptances").select("id").eq("user_id", session.user.id).eq("terms_version", TERMS_VERSION).maybeSingle()
       .then(({ data, error }) => { if (error) { setErr(error.message); setState("needed"); } else setState(data ? "ok" : "needed"); });
   }, [session]);
+  if (trying) return <>{children}</>; // sample data only: no account, so nothing to accept yet
   if (state === "loading") return <div className="wrap">Loading…</div>;
   if (state === "ok") return <>{children}</>;
   const accept = async () => {

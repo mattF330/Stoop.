@@ -1,6 +1,8 @@
 // Local demo backend: mimics the small slice of the Supabase client Rambl uses, persisted in localStorage.
 // ALL data here is fictional sample data and is labeled as such in the UI.
-const KEY = "stoop-demo-db-v1";
+import { samplePortfolio } from "./sample";
+import { endTry } from "./try";
+let KEY = "stoop-demo-db-v1";
 type Row = Record<string, any>;
 type DB = Record<string, Row[]>;
 const DEFAULTS: Record<string, Row> = { properties: { vacancy_pct: 5, is_condo_coop: false }, units: { monthly_rent: 0 }, expenses: { is_estimate: false }, maintenance_log: { cost: 0, counts_in_costs: true }, reminders: { done: false, repeat: "none" } };
@@ -18,7 +20,7 @@ function seed(): DB {
   };
 }
 function load(): DB { try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch { /* ignore */ } return seed(); }
-let db: DB = load();
+let db: DB = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* ignore */ } };
 export const resetDemo = () => { db = seed(); save(); };
 
@@ -86,7 +88,9 @@ function invoke(_name: string, opts: { body: any }) {
   return Promise.resolve({ data: null, error: { message: "not available in demo" } });
 }
 
-export function createDemoClient(): any {
+export function createDemoClient(sample = false): any {
+  // Sample mode starts from a filled, fictional portfolio, rebuilt on each load so its dates stay current.
+  if (sample) { KEY = "rambl-try-db-v1"; db = { ...seed(), ...samplePortfolio() }; } else db = load();
   let listeners: ((e: string, s: any) => void)[] = [];
   const session = { user: DEMO_USER };
   return {
@@ -99,7 +103,7 @@ export function createDemoClient(): any {
       signInWithPassword: async () => ({ data: { session }, error: null }),
       signUp: async () => ({ data: { session }, error: null }),
       updateUser: async (a: any) => { if (a?.data) Object.assign(DEMO_USER.user_metadata, a.data); const sess = { user: { ...DEMO_USER, user_metadata: { ...DEMO_USER.user_metadata } } }; listeners.forEach(l => l("USER_UPDATED", sess)); return { data: { user: DEMO_USER }, error: null }; },
-      signOut: async () => { resetDemo(); location.reload(); return { error: null }; },
+      signOut: async () => { if (sample) { endTry(); return { error: null }; } resetDemo(); location.reload(); return { error: null }; },
     },
   };
 }

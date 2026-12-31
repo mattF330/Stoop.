@@ -1,8 +1,12 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { count } from "../lib/count";
+import { startTry } from "../lib/try";
 import "../landing.css";
 import { GLOBAL_DISCLAIMER } from "../lib/sources";
 import Mosaic from "../components/Mosaic";
 
+const tryIt = () => { count("try"); startTry(); };
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 const Bul = ({ c, t, dark }: { c: string; t: string; dark?: boolean }) => <span className="lp-bul" style={{ background: c, color: dark ? "#111" : "#fff" }}>{t}</span>;
 
@@ -43,6 +47,7 @@ const FAQ = [
 ] as const;
 
 export default function Landing() {
+  useEffect(() => count("visit"), []);
   return (<div className="lp">
     <header className="lp-nav"><div className="lp-in">
       <button className="lp-logo" onClick={() => window.scrollTo({ top: 0 })} aria-label="Rambl home"><i>R</i>Rambl</button>
@@ -55,8 +60,8 @@ export default function Landing() {
         <p className="lp-eyebrow">NYC rental portfolio</p>
         <h1>Every stop on your portfolio, in one place.</h1>
         <p className="lp-sub">Rambl is the portfolio tracker built for New York landlords. Properties, debt, costs, leases, a map and local real-estate news, all in one clean, fast place.</p>
-        <div className="lp-btns"><Link to="/signup" className="lp-btn lg">Create free account</Link><button className="lp-ghost lg" onClick={() => go("how")}>See how it works</button></div>
-        <div className="lp-fine"><div className="lp-rt" aria-hidden="true">{[["P", "#B933AD"], ["R", "#EE352E"], ["M", "#00933C"], ["N", "#FCCC0A"], ["C", "#0039A6"]].map(([l, c]) => <Bul key={l} c={c} t={l} dark={l === "N"} />)}</div><span>Free while in early access.</span></div>
+        <div className="lp-btns"><Link to="/signup" className="lp-btn lg">Create free account</Link><button className="lp-ghost lg" onClick={tryIt}>Try it with sample data</button></div>
+        <div className="lp-fine"><div className="lp-rt" aria-hidden="true">{[["P", "#B933AD"], ["R", "#EE352E"], ["M", "#00933C"], ["N", "#FCCC0A"], ["C", "#0039A6"]].map(([l, c]) => <Bul key={l} c={c} t={l} dark={l === "N"} />)}</div><span>Free while in early access. No account needed to try it.</span></div>
       </div>
       <div className="lp-art lp-hero-art"><Mosaic label="Mosaic of the New York skyline at dusk, made of small glazed tiles, with a tall stepped tower and a low sun" /></div>
     </div></section>
@@ -154,7 +159,7 @@ export default function Landing() {
 
     <section className="lp-final"><div className="lp-in">
       <h2>Ready to ride?</h2><p>Put your NYC portfolio on one line. Adding your first property is quick.</p>
-      <Link to="/signup" className="lp-btn lg inv">Create free account</Link>
+      <Link to="/signup" className="lp-btn lg inv">Create free account</Link> <button className="lp-ghost lg lp-inv" onClick={tryIt}>Try it with sample data</button>
     </div></section>
 
     <footer className="lp-foot"><div className="lp-in">
